@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown SNBP 2026</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .countdown-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .timer-section {
+            background-color: #0b5fb4; 
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 20%;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .value {
+            font-size: 3rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .colon {
+            font-size: 2.5rem;
+            font-weight: bold;
+            line-height: 1;
+            padding-bottom: 2px;
+        }
+
+        .info-section {
+            padding: 20px;
+            text-align: center;
+            background-color: white;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .info-section h2 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            color: #222;
+        }
+
+        .info-section p.date-info {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Styling tambahan untuk teks credit */
+        .info-section p.credit {
+            margin: 10px 0 0 0;
+            font-size: 0.85rem;
+            color: #6a0dad; /* Warna diubah menjadi UNGU */
+            font-weight: 600; /* Sedikit ditebalkan agar lebih jelas */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="countdown-container">
+        <div class="timer-section">
+            <div class="time-box">
+                <span class="label">Hari</span>
+                <span class="value" id="hari">00</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="label">Jam</span>
+                <span class="value" id="jam">00</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="label">Menit</span>
+                <span class="value" id="menit">00</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="label">Detik</span>
+                <span class="value" id="detik">00</span>
+            </div>
+        </div>
+        <div class="info-section">
+            <h2>HASIL SELEKSI SNBP 2026</h2>
+            <p class="date-info">DIBUKA TANGGAL 31 MARET 2026 15:00 WIB</p>
+            <p class="credit">Countdown by @infosvipb</p>
+        </div>
+    </div>
+
+    <script>
+        const countDownDate = new Date("2026-03-31T15:00:00+07:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const formatTime = (time) => time < 10 ? `0${time}` : time;
+
+            document.getElementById("hari").innerText = days;
+            document.getElementById("jam").innerText = formatTime(hours);
+            document.getElementById("menit").innerText = formatTime(minutes);
+            document.getElementById("detik").innerText = formatTime(seconds);
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("hari").innerText = "00";
+                document.getElementById("jam").innerText = "00";
+                document.getElementById("menit").innerText = "00";
+                document.getElementById("detik").innerText = "00";
+                
+                const dateElement = document.querySelector('.date-info');
+                dateElement.innerText = "PENGUMUMAN SUDAH DIBUKA!";
+                dateElement.style.color = "red";
+                dateElement.style.fontWeight = "bold";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
